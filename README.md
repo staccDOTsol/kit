@@ -9,7 +9,24 @@
 [npm-image]: https://img.shields.io/npm/v/@solana/kit?style=flat
 [npm-url]: https://www.npmjs.com/package/@solana/kit
 
-# Kit
+# Kit (Holosol x402 v2 SuperRPC Fork)
+
+> [!TIP]
+> Branch `feat/holosol-x402-transport` adds `createHolosolRpcTransport()` (exported from `@solana/rpc-transport-http`, `@solana/rpc`, and `@solana/kit`) for native Holosol x402 v2 SuperRPC (`https://holosol.xyz/rpc`) negotiation and session reuse.
+
+## Holosol x402 v2 SuperRPC Quick Start
+
+```ts
+import { createHolosolRpcTransport, createSolanaRpcFromTransport } from '@solana/kit';
+
+const rpc = createSolanaRpcFromTransport(createHolosolRpcTransport({ payHandler }));
+const slot = await rpc.getSlot().send();
+```
+
+- Defaults to `HOLOSOL_MAINNET_RPC` (`https://holosol.xyz/rpc`) with full Solana `bigint` JSON serialization.
+- Intercepts HTTP `402 PAYMENT-REQUIRED`, selects a `0 SOL` gas facilitator (`PayAI`, `Kobaru`, `Ultravioleta`), retries with `PAYMENT-SIGNATURE`, and caches `sessionToken` from `PAYMENT-RESPONSE` (`Authorization: Bearer <token>`) across subsequent RPC calls.
+
+---
 
 This is the JavaScript SDK for building Solana apps for Node, web, and React Native.
 

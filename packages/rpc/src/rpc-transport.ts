@@ -2,6 +2,30 @@ import { pipe } from '@solana/functional';
 import { createHttpTransport, createHttpTransportForSolanaRpc } from '@solana/rpc-transport-http';
 import type { ClusterUrl } from '@solana/rpc-types';
 
+export {
+    createHolosolRpcTransport,
+    decodeHolosolBase64Json,
+    encodeHolosolBase64Json,
+    HOLOSOL_MAINNET_RPC,
+    HOLOSOL_PAYMENT_REQUIRED_HEADER,
+    HOLOSOL_PAYMENT_RESPONSE_HEADER,
+    HOLOSOL_PAYMENT_SIGNATURE_HEADER,
+    HOLOSOL_PREFERRED_FACILITATORS,
+    HOLOSOL_X402_VERSION,
+    selectHolosolPaymentRequirement,
+} from '@solana/rpc-transport-http';
+export type {
+    HolosolPaymentMetrics,
+    HolosolPaymentPayload,
+    HolosolPaymentPayHandler,
+    HolosolPaymentRequired,
+    HolosolPaymentRequirements,
+    HolosolPaymentResource,
+    HolosolPaymentResponse,
+    HolosolRequirementSelectorOptions,
+    HolosolRpcTransportConfig,
+} from '@solana/rpc-transport-http';
+
 import { RpcTransportFromClusterUrl } from './rpc-clusters';
 import { getRpcTransportWithRequestCoalescing } from './rpc-request-coalescer';
 import { getSolanaRpcPayloadDeduplicationKey } from './rpc-request-deduplication';

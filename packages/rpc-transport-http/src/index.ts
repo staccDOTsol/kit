@@ -156,5 +156,6 @@
  *
  * @packageDocumentation
  */
+export * from './holosol-x402-transport';
 export * from './http-transport';
 export * from './http-transport-for-solana-rpc';
